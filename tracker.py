@@ -33,6 +33,8 @@ def getelterngeschwister(id,index,geschlecht,seite):   #onkel/tante
     pass
 def getnibling(id,index,geschlecht,seite):#neffe/nichte
     pass
+def getcosanguinity(id,index,geschlecht,seite):
+    pass
 def getgeschwisterzweitengrades(id, index,geschlecht,seite):
     pass
 
