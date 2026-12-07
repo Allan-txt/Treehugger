@@ -19,6 +19,22 @@ seite: väter/mütterlicherseits
 """
 import sqlite3
 
+def getindex(index,result):
+    result = result[0]
+    infos= []
+    for i in result:
+        conn = sqlite3.connect("treelist.sqlite")
+        cur = conn.cursor()
+        cur.execute("SELECT uuid,lebensalter FROM trees WHERE uuid=?", (i,))
+        infos.append(cur.fetchall()[0])
+    infos.sort(key=lambda x: x[1])
+    result = infos[index]
+    result = result[0]
+    return result
+
+
+
+
 def getkind(id,index,geschlecht):
     pass
 
@@ -34,11 +50,13 @@ def getelternteil(id,index,geschlecht):
             cur.execute("SELECT mutter FROM trees WHERE uuid=?", (id,))
         else: #"männlich" oder irgenwas anderes
             cur.execute("SELECT vater FROM trees WHERE uuid=?", (id,))
+        result = cur.fetchall()
+        result = result[0][0]
     else:
         cur.execute("SELECT vater,mutter FROM trees WHERE uuid=?", (id,))
-    result = cur.fetchall()
-    result = result[0]
-    print(result)
+        result = cur.fetchall()
+        result = getindex(index,result)
+    return result
 def getgrosselternteil(id,geschlecht,seite):
     pass
 def getelterngeschwister(id,index,geschlecht,seite):   #onkel/tante
@@ -50,55 +68,4 @@ def getelterngeschwisterkinder(id,index,geschlecht,seite):
 def getgeschwisterzweitengrades(id, index,geschlecht,seite):
     pass
 
-"""
-def getvater(id):
-    conn = sqlite3.connect("treelist.sqlite")
-    cur = conn.cursor()
-    cur.execute("SELECT vater FROM trees WHERE uuid=?", (id,))
-    va = cur.fetchall()
-    vater = va[0]
-    vater = vater[0]
-    return vater
-def getmutter(id):
-    conn = sqlite3.connect("treelist.sqlite")
-    cur = conn.cursor()
-    cur.execute("SELECT mutter FROM trees WHERE uuid=?", (id,))
-    mu = cur.fetchall()
-    #mutter = mu[0]
-    #mutter = mutter[0]
-    #return mutter
-    return mu[0][0]
-
-def getgeschwister(id):
-    vater = getvater(id)
-    mutter = getmutter(id)
-    conn = sqlite3.connect("treelist.sqlite")
-    cur = conn.cursor()
-    cur.execute("SELECT uuid FROM trees WHERE vater=? OR mutter=?", (vater, mutter,))
-    ge = cur.fetchall()
-    #geschwister = []
-    #for i in ge:
-     #   i = i[0]
-      #  geschwister.append(i)
-    #geschwister.remove(id)
-    #return geschwister
-    return ge
-def getkinder(id):
-    conn = sqlite3.connect("treelist.sqlite")
-    cur = conn.cursor()
-    cur.execute("SELECT uuid FROM trees WHERE vater=? OR mutter=?",(id,id,))
-    ki = cur.fetchall()
-    kinder =[]
-    for i in ki:
-        i = i[0]
-        kinder.append(i)
-    return kinder
-"""
-#getelternteil(4,1,"mänlich")
-
-conn = sqlite3.connect("treelist.sqlite")
-cur = conn.cursor()
-cur.execute("SELECT * FROM trees WHERE uuid=4")
-cur.execute("SELECT lebensalter FROM trees WHERE uuid=2")
-result = cur.fetchall()
-print(result)
+print(getelternteil(4,None,"weikblich"))
