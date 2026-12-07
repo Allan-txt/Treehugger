@@ -20,7 +20,11 @@ seite: väter/mütterlicherseits
 import sqlite3
 
 def getkind(id,index,geschlecht):
-    pass
+    conn = sqlite3.connect("treelist.sqlite")
+    cur = conn.cursor()
+    cur.execute("")
+    result = cur.fetchall()
+
 def getgeschwister(id,index,geschlecht):
     pass
 def gethalbgeschwister(id,index,geschlecht,seite):
@@ -33,7 +37,7 @@ def getelterngeschwister(id,index,geschlecht,seite):   #onkel/tante
     pass
 def getnibling(id,index,geschlecht,seite):#neffe/nichte
     pass
-def getcosanguinity(id,index,geschlecht,seite):
+def getelterngeschwisterkinder(id,index,geschlecht,seite):
     pass
 def getgeschwisterzweitengrades(id, index,geschlecht,seite):
     pass
