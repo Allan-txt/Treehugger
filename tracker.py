@@ -33,41 +33,55 @@ def getindex(index,result):
     result = result[0]
     return result
 
-def getkind(id,index,geschlecht):
+def getkind(id,index,geschlecht,amount):
     conn = sqlite3.connect("treelist.sqlite")
     cur = conn.cursor()
-    if geschlecht == "weiblich":
-        cur.execute("SELECT uuid FROM trees WHERE vater=? OR mutter=? AND geschlecht=0", (id,id))
+    if amount is None:
+        if geschlecht == "weiblich":
+            cur.execute("SELECT uuid FROM trees WHERE vater=? OR mutter=? AND geschlecht=0", (id,id))
+        else:
+            cur.execute("SELECT uuid FROM trees WHERE vater=? OR mutter=? AND geschlecht=1", (id,id))
+        result = cur.fetchall()
+        result = getindex(index,result)
     else:
-        cur.execute("SELECT uuid FROM trees WHERE vater=? OR mutter=? AND geschlecht=1", (id,id))
-    result = cur.fetchall()
-    print("result after fetchall()  ",result)
-    result = getindex(index,result)
+        result = []
+        cur.execute("SELECT uuid FROM trees WHERE vater=? OR mutter=?",(id,id,))
+        re = cur.fetchall()
+        print(re)
+        for i in re:
+            result.append(i[0])
     return result
-#print("finished ",getkind(4,1,"weiblich"))
 def getgeschwister(id,index,geschlecht):
     pass
 def gethalbgeschwister(id,index,geschlecht,seite):
     pass
-def getelternteil(id,index,geschlecht):
+def getelternteil(id,index,geschlecht,amount):
     conn = sqlite3.connect("treelist.sqlite")
     cur = conn.cursor()
-    if index is None:
-        if geschlecht == "weiblich":
-            cur.execute("SELECT mutter FROM trees WHERE uuid=?", (id,))
-        else: #"männlich" oder irgenwas anderes
+    if amount is None:
+        if index is None:
+            if geschlecht == "weiblich":
+                cur.execute("SELECT mutter FROM trees WHERE uuid=?", (id,))
+            else: #"männlich" oder irgenwas anderes
+                cur.execute("SELECT vater FROM trees WHERE uuid=?", (id,))
+            result = cur.fetchall()[0][0]
+        else:
             cur.execute("SELECT vater FROM trees WHERE uuid=?", (id,))
-        result = cur.fetchall()[0][0]
-        print("here2 ", result)
+            result = cur.fetchall()
+            cur.execute("SELECT mutter FROM trees WHERE uuid=?", (id,))
+            result.append(cur.fetchall()[0])
+            result = getindex(index,result)
     else:
-        cur.execute("SELECT vater FROM trees WHERE uuid=?", (id,))
-        result = cur.fetchall()
+        result = []
         cur.execute("SELECT mutter FROM trees WHERE uuid=?", (id,))
-        result.append(cur.fetchall()[0])
-        print("here3 ", result)
-        result = getindex(index,result)
+        re = cur.fetchall()
+        cur.execute("SELECT vater FROM trees WHERE uuid=?", (id,))
+        re.append(cur.fetchall()[0])
+        for i in re:
+            result.append(i[0])
+
     return result
-print(getelternteil(4,None,"weiblich"))
+#print("finished: ",getelternteil(4,None,None,"sum"))
 def getgrosselternteil(id,geschlecht,seite):
     pass
 def getelterngeschwister(id,index,geschlecht,seite):   #onkel/tante
