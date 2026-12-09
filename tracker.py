@@ -81,20 +81,32 @@ def getelternteil(id,index,geschlecht,amount):
 
     return result
 
+
 def getgeschwister(id,index,geschlecht,amount):
+    #wenn zwei das gleiche alter haben wird die kleinste id returned !!!
     conn = sqlite3.connect("treelist.sqlite")
     cur = conn.cursor()
     eltern = getelternteil(id,None,None,"sumthingIDKanythingWorks")
-    print(eltern)#TODO: LISTE ZU TUPEL UMWANDELN
+    eltern = *eltern, #Thank u Stackoverflow like wtf is this x = *x, WHY??????
     if amount is None:
         if geschlecht == "weiblich":
-            cur.execute(f"SELECT uuid FROM trees WHERE vater IN {eltern} OR mutter IN {eltern}")
-    result = cur.fetchall()
-    print(result)
+            cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern} AND geschlecht=0)")
+        else:
+            cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern} AND geschlecht=1)")
+        result = cur.fetchall()
+        result = getindex(index,result)
+    else:
+        if geschlecht is None:
+            cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern})")
+        elif geschlecht == "weiblich":
+            cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern}) AND geschlecht=0")
+        else:
+            cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern}) AND geschlecht=1")
+        result = cur.fetchall
+    return result
 
-    #cur.execute(f"SELECT vater FROM trees WHERE uuid IN {id}")#Wir. Reden. Nicht. Darüber.
-    #print(cur.fetchall())
-getgeschwister(4,None,"weiblich",None)
+print(getgeschwister(4,0,"weiblich",None))
+
 def getgrosselternteil(id,geschlecht,seite):
     pass
 def getelterngeschwister(id,index,geschlecht,seite):   #onkel/tante
