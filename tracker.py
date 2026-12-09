@@ -20,14 +20,14 @@ seite: väter/mütterlicherseits
 import sqlite3
 #1=männlich 0=weiblich
 def getindex(index,result):
-    print("getIndex gets this: ",result)
+   # print("getIndex gets this: ",result)
     infos= []
     for i in result:
         conn = sqlite3.connect("treelist.sqlite")
         cur = conn.cursor()
         cur.execute("SELECT uuid,lebensalter FROM trees WHERE uuid=?", (i[0],))
         infos.append(cur.fetchall()[0])
-        print(infos)
+        #print(infos)
     infos.sort(key=lambda x: x[1])
     result = infos[index]
     result = result[0]
@@ -88,6 +88,7 @@ def getgeschwister(id,index,geschlecht,amount):
     cur = conn.cursor()
     eltern = getelternteil(id,None,None,"sumthingIDKanythingWorks")
     eltern = *eltern, #Thank u Stackoverflow like wtf is this x = *x, WHY??????
+    #print(eltern)
     if amount is None:
         if geschlecht == "weiblich":
             cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern} AND geschlecht=0)")
