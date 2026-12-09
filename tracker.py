@@ -51,8 +51,7 @@ def getkind(id,index,geschlecht,amount):
         for i in re:
             result.append(i[0])
     return result
-def getgeschwister(id,index,geschlecht):
-    pass
+
 def gethalbgeschwister(id,index,geschlecht,seite):
     pass
 def getelternteil(id,index,geschlecht,amount):
@@ -81,7 +80,21 @@ def getelternteil(id,index,geschlecht,amount):
             result.append(i[0])
 
     return result
-#print("finished: ",getelternteil(4,None,None,"sum"))
+
+def getgeschwister(id,index,geschlecht,amount):
+    conn = sqlite3.connect("treelist.sqlite")
+    cur = conn.cursor()
+    eltern = getelternteil(id,None,None,"sumthingIDKanythingWorks")
+    print(eltern)#TODO: LISTE ZU TUPEL UMWANDELN
+    if amount is None:
+        if geschlecht == "weiblich":
+            cur.execute(f"SELECT uuid FROM trees WHERE vater IN {eltern} OR mutter IN {eltern}")
+    result = cur.fetchall()
+    print(result)
+
+    #cur.execute(f"SELECT vater FROM trees WHERE uuid IN {id}")#Wir. Reden. Nicht. Darüber.
+    #print(cur.fetchall())
+getgeschwister(4,None,"weiblich",None)
 def getgrosselternteil(id,geschlecht,seite):
     pass
 def getelterngeschwister(id,index,geschlecht,seite):   #onkel/tante
