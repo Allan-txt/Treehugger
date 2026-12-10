@@ -87,26 +87,41 @@ def getgeschwister(id,index,geschlecht,amount):
     conn = sqlite3.connect("treelist.sqlite")
     cur = conn.cursor()
     eltern = getelternteil(id,None,None,"sumthingIDKanythingWorks")
-    eltern = *eltern, #Thank u Stackoverflow like wtf is this x = *x, WHY??????
+    eltern = *eltern,
     #print(eltern)
     if amount is None:
+        print("amount is none")
         if geschlecht == "weiblich":
-            cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern} AND geschlecht=0)")
+            print("geschlecht ist weiblich")
+            cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern}) AND geschlecht=0")
+        elif geschlecht is not None:
+            print("geschlecht ist männlich")
+            cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern}) AND geschlecht=1")
         else:
-            cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern} AND geschlecht=1)")
+            print("geschlecht is None")
+            cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern})")
         result = cur.fetchall()
         result = getindex(index,result)
     else:
+        print("amount is not none")
         if geschlecht is None:
+            print("geschlecht is none")
             cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern})")
         elif geschlecht == "weiblich":
+            print("geschlecht ist weiblich")
             cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern}) AND geschlecht=0")
         else:
+            print("geschlecht ist männlich")
             cur.execute(f"SELECT uuid FROM trees WHERE (vater IN {eltern} OR mutter IN {eltern}) AND geschlecht=1")
-        result = cur.fetchall
+    re = cur.fetchall()
+    result = []
+    for i in re:
+        result.append(i[0])
+
+
     return result
 
-print(getgeschwister(4,0,"weiblich",None))
+print(getgeschwister(4,0,None,"sumthing"))
 
 def getgrosselternteil(id,geschlecht,seite):
     pass
