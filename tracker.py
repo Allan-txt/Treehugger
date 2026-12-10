@@ -117,8 +117,6 @@ def getgeschwister(id,index,geschlecht,amount):
     result = []
     for i in re:
         result.append(i[0])
-
-
     return result
 
 print(getgeschwister(4,0,None,"sumthing"))
